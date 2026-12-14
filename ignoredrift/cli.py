@@ -83,6 +83,10 @@ def render_text(root, drift, show_fix):
 # Run the tool. Returns the process exit code so tests can assert on it.
 def main(argv=None):
     args = build_parser().parse_args(argv)
+    # Reject empty paths before abspath turns them into the working directory.
+    if not args.path or not args.path.strip():
+        sys.stderr.write("ignore-drift: path must not be empty\n")
+        return 2
     try:
         root = repo_root(os.path.abspath(args.path))
         drift = find_drift(root)
